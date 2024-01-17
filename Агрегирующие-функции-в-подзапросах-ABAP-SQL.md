@@ -161,4 +161,4 @@ TYPES: BEGIN OF ts_res
 В качестве результата получим таким значения в данном случае.
 ![output_pict1](https://github.com/OlegBash599/CallABAP_samples/assets/46314639/d0fbeddb-e110-4c49-96d3-078ddbd6dc76)
 
-[Полный код-листинг демо-отчета доступен ниже.](https://help.sap.com/saphelp_470/helpdata/EN/fc/eb39c4358411d1829f0000e829fbfe/frameset.htm)
+[Полный код-листинг демо-отчета доступен ниже.](https://github.com/OlegBash599/CallABAP_samples/blob/master/ABAPSQL/ZSQLSAMPLES_SAMPLE11.prog.abap)
