@@ -77,3 +77,56 @@
   ENDMETHOD.
 ```
 </details> 
+
+Нужно вывести список заказов с позицией с номер позиции с наибольшей суммой, наибольшую сумму, наименьшую сумму и наименование клиента.
+
+<details> 
+<base target="_blank">
+<summary>Набор полей, которые требуется отобразить.</summary>
+
+```ABAP
+TYPES: BEGIN OF ts_res
+        , id_num TYPE zsls_ord_h-id_num
+        , item_num TYPE zsls_ord_i-item_num
+        , partner_name TYPE zpartner_h-partner_name
+        , total_max TYPE zsls_ord_i-total
+        , total_min TYPE zsls_ord_i-total
+      , END OF ts_res
+      , tt_res TYPE STANDARD TABLE OF ts_res WITH DEFAULT KEY
+      .
+```
+</details> 
+
+Решение этой задачи средствами ABAP SQL будет зависеть от версии система.
+
+<details> 
+<base target="_blank">
+<summary>Версия ABAP до 752.</summary>
+До версии 752 у нас есть возможность в подзапросах использовать скалярные значения других запросов.
+В данном случае в подзапросе вычислим максимальное и минимальное значения и укажем их в условии **WHERE**. [Доступно с версии 4.7](https://help.sap.com/saphelp_470/helpdata/EN/fc/eb39c4358411d1829f0000e829fbfe/frameset.htm)
+
+```ABAP
+    DATA lt_res TYPE tt_res.
+
+    " доступно с 4.7
+    " https://help.sap.com/saphelp_470/helpdata/EN/fc/eb39c4358411d1829f0000e829fbfe/frameset.htm
+    " в подзапросе возвращается скалярное выражение и
+    " и его используем как значение для общего JOIN
+    SELECT h~id_num  imax~item_num k~partner_name imax~total as total_max imin~total as total_min
+      FROM zsls_ord_i AS imax JOIN zsls_ord_h AS h ON imax~id_num EQ h~id_num
+       join zsls_ord_i AS imin ON imin~id_num EQ imax~id_num
+        JOIN zpartner_h AS k ON h~partner EQ k~partner
+      INTO TABLE lt_res
+      WHERE
+       imax~total EQ (
+        SELECT MAX( total ) FROM zsls_ord_i WHERE id_num EQ h~id_num
+      )
+      and
+      imin~total EQ (
+        SELECT MIN( total ) FROM zsls_ord_i WHERE id_num EQ h~id_num
+      )
+      ORDER BY h~id_num  imax~item_num
+      .
+```
+
+</details> 
