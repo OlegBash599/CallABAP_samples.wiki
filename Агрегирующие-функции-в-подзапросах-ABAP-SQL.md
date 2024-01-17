@@ -28,7 +28,7 @@
 
 <details>  
 <base target="_blank">
-<summary>Show update by function (without the utility AnyTabUpdateTask)</summary>
+<summary>Метод для подготовки таблиц</summary>
 
 ```ABAP
   METHOD _prepare_tabs.
