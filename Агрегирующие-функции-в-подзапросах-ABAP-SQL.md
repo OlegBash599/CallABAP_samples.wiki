@@ -26,7 +26,11 @@
 
 Таблицы заполнены с помощью метода ниже.
 
-```abap
+<details>  
+<base target="_blank">
+<summary>Show update by function (without the utility AnyTabUpdateTask)</summary>
+
+```ABAP
   METHOD _prepare_tabs.
 
     DATA lt_ord_h TYPE STANDARD TABLE OF zsls_ord_h.
@@ -73,3 +77,4 @@
 
   ENDMETHOD.
 ```
+</details> 
