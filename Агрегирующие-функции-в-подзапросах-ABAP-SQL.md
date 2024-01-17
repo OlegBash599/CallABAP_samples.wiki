@@ -24,11 +24,10 @@
 | PARTNER_NAME | CHAR(200) | Наименование клиента |
 
 
-Таблицы заполнены с помощью метода ниже.
 
 <details>  
 <base target="_blank">
-<summary>Метод для подготовки таблиц</summary>
+<summary>Таблицы заполнены с помощью метода ниже.</summary>
 
 ```ABAP
   METHOD _prepare_tabs.
