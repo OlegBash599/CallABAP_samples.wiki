@@ -131,3 +131,34 @@ TYPES: BEGIN OF ts_res
 ```
 
 </details> 
+
+<details> 
+<base target="_blank">
+<summary>Версия 752 и выше (доступны Common Table Expressions). </summary>
+
+```ABAP
+    " Используем CTE для формирования подзапросов
+    " https://help.sap.com/doc/abapdocu_752_index_htm/7.52/en-US/index.htm?file=abapwith_subquery.htm
+    WITH +ord_item_subtot AS (
+      SELECT h~id_num AS ord_num, MAX( i~total ) AS maxtotal_item, MIN( i~total ) AS mintotal_item
+        FROM zsls_ord_h AS h JOIN zsls_ord_i AS i ON h~id_num EQ i~id_num
+        GROUP BY h~id_num
+    )
+
+    SELECT h~id_num, i~item_num, k~partner_name, subtot~maxtotal_item, subtot~mintotal_item
+      FROM zsls_ord_i AS i JOIN zsls_ord_h AS h
+        ON i~id_num EQ h~id_num
+        JOIN +ord_item_subtot AS subtot ON i~id_num EQ subtot~ord_num and i~total = subtot~maxtotal_item
+        JOIN zpartner_h AS k ON h~partner EQ k~partner
+      ORDER BY h~id_num
+      INTO TABLE @lt_res
+      .
+
+```
+
+</details> 
+
+В качестве результата получим таким значения в данном случае.
+![output_pict1](https://github.com/OlegBash599/CallABAP_samples/assets/46314639/d0fbeddb-e110-4c49-96d3-078ddbd6dc76)
+
+[Полный код-листинг демо-отчета доступен ниже.](https://help.sap.com/saphelp_470/helpdata/EN/fc/eb39c4358411d1829f0000e829fbfe/frameset.htm)
